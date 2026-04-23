@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Diagnóstico Container Descubra onde seu negócio está perdendo dinheiro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              400: 'hsl(213, 94%, 70%)',
+              500: 'hsl(217, 91%, 58%)',
+              600: 'hsl(221, 83%, 53%)',
+              700: 'hsl(213, 94%, 65%)',
+            },
+            secondary: {
+              800: 'hsl(199, 89%, 75%)',
+            },
+            darkGray: {
+              50: 'hsl(220, 40%, 8%)',
+              100: 'hsl(220, 35%, 12%)',
+            }
+          },
+          fontFamily: {
+            jakarta: ['"Plus Jakarta Sans"', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: linear-gradient(135deg, hsl(220,45%,7%) 0%, hsl(220,50%,5%) 50%, hsl(225,50%,4%) 100%);
+      font-family: 'Inter', sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Glass */
+    .glass-card {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 1.25rem;
+    }
+
+    .glass-card-strong {
+      background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 1.5rem;
+    }
+
+    /* Border gradient */
+    .border-gradient {
+      position: relative;
+    }
+    .border-gradient::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.4), rgba(37,99,235,0.6), rgba(255,255,255,0.05));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.85) 35%, hsl(213,94%,70%) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .gradient-text-purple {
+      background: linear-gradient(135deg, hsl(213,94%,70%) 0%, hsl(199,89%,75%) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Divider */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15) 20%, rgba(37,99,235,0.4) 50%, rgba(255,255,255,0.15) 80%, transparent);
+    }
+
+    /* Glow */
+    .glow-purple {
+      box-shadow: 0 0 40px rgba(37, 99, 235, 0.35), 0 0 80px rgba(37, 99, 235, 0.15);
+    }
+
+    .glow-sm {
+      box-shadow: 0 0 20px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Background orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+
+    /* CTA Button */
+    .btn-primary {
+      background: linear-gradient(135deg, hsl(221,83%,48%) 0%, hsl(213,94%,60%) 100%);
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: all 0.3s ease;
+      box-shadow: 0 0 30px rgba(37, 99, 235, 0.45), 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 50px rgba(37, 99, 235, 0.65), 0 8px 30px rgba(0,0,0,0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(8px);
+    }
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-1px);
+    }
+
+    /* Icon circle */
+    .icon-circle {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(37, 99, 235, 0.15);
+      border: 1px solid rgba(37, 99, 235, 0.35);
+      flex-shrink: 0;
+    }
+
+    .icon-circle-lg {
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(37, 99, 235, 0.15);
+      border: 1px solid rgba(37, 99, 235, 0.35);
+      flex-shrink: 0;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
+    ::-webkit-scrollbar-thumb { background: rgba(37,99,235,0.4); border-radius: 3px; }
+
+    /* Nav */
+    .nav-glass {
+      background: rgba(10, 10, 20, 0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    /* FAQ accordion */
+    .faq-item details summary {
+      list-style: none;
+      cursor: pointer;
+    }
+    .faq-item details summary::-webkit-details-marker { display: none; }
+    .faq-item details[open] .faq-icon { transform: rotate(45deg); }
+    .faq-icon { transition: transform 0.3s ease; }
+
+    /* Tag badge */
+    .tag-badge {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(37,99,235,0.4);
+      background: rgba(37,99,235,0.12);
+      color: hsl(213,94%,75%);
+    }
+
+    /* Step connector */
+    .step-connector {
+      width: 2px;
+      background: linear-gradient(180deg, rgba(37,99,235,0.6), rgba(37,99,235,0.1));
+      margin: 0 auto;
+    }
+
+    /* Pain card */
+    .pain-card {
+      transition: all 0.3s ease;
+    }
+    .pain-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(37,99,235,0.35) !important;
+    }
+
+    /* Number badge */
+    .step-number {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: linear-gradient(135deg, hsl(221,83%,48%), hsl(213,94%,62%));
+      border: 1px solid rgba(255,255,255,0.2);
+      flex-shrink: 0;
+    }
+
+    /* Pulse animation for CTA */
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(37,99,235,0.5); }
+      70% { box-shadow: 0 0 0 20px rgba(37,99,235,0); }
+      100% { box-shadow: 0 0 0 0 rgba(37,99,235,0); }
+    }
+    .pulse-cta { animation: pulse-ring 2.5s cubic-bezier(0.215,0.61,0.355,1) infinite; }
+
+    /* Floating animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .float-anim { animation: float 4s ease-in-out infinite; }
+
+    /* Checkmark item */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      border-radius: 0.75rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: all 0.2s;
+    }
+    .check-item:hover { background: rgba(255,255,255,0.07); }
+
+    /* Section heading accent */
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: hsl(213,94%,72%);
+      padding: 0.3rem 0.9rem;
+      border-radius: 9999px;
+      background: rgba(37,99,235,0.1);
+      border: 1px solid rgba(37,99,235,0.3);
+    }
+
+    /* Select styling */
+    .select-field {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='rgba(255,255,255,0.35)'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 16px;
+      padding-right: 2rem !important;
+    }
+
+    /* Comparison row */
+    .compare-row-bad {
+      background: rgba(239, 68, 68, 0.05);
+      border: 1px solid rgba(239, 68, 68, 0.15);
+    }
+    .compare-row-good {
+      background: rgba(16, 185, 129, 0.05);
+      border: 1px solid rgba(16, 185, 129, 0.15);
+    }
+
+    /* ── Section color themes ── */
+    /* D1 Hero — Purple (brand) */
+    .section-hero { background: transparent; }
+
+    /* D2 Dores — Blue */
+    .section-dores {
+      background: linear-gradient(180deg, transparent 0%, rgba(37,99,235,0.04) 30%, rgba(37,99,235,0.06) 60%, transparent 100%);
+    }
+    .section-tag-red {
+      color: hsl(213,94%,72%);
+      background: rgba(37,99,235,0.1);
+      border-color: rgba(37,99,235,0.3);
+    }
+
+    /* D3 Autoridade — Blue/Cyan */
+    .section-autoridade {
+      background: linear-gradient(180deg, transparent 0%, rgba(6,182,212,0.04) 30%, rgba(6,182,212,0.07) 60%, transparent 100%);
+    }
+    .section-tag-cyan {
+      color: hsl(190,90%,70%);
+      background: rgba(6,182,212,0.1);
+      border-color: rgba(6,182,212,0.3);
+    }
+
+    /* D4 Método — Blue */
+    .section-metodo {
+      background: linear-gradient(180deg, transparent 0%, rgba(37,99,235,0.04) 30%, rgba(37,99,235,0.07) 60%, transparent 100%);
+    }
+    .section-tag-emerald {
+      color: hsl(213,94%,72%);
+      background: rgba(37,99,235,0.1);
+      border-color: rgba(37,99,235,0.3);
+    }
+    .step-number-emerald {
+      background: linear-gradient(135deg, hsl(221,83%,48%), hsl(213,94%,62%));
+    }
+
+    /* D5 Objeções — Amber */
+    .section-objections {
+      background: linear-gradient(180deg, transparent 0%, rgba(245,158,11,0.04) 30%, rgba(245,158,11,0.06) 60%, transparent 100%);
+    }
+    .section-tag-amber {
+      color: hsl(38,95%,70%);
+      background: rgba(245,158,11,0.1);
+      border-color: rgba(245,158,11,0.3);
+    }
+
+    /* D6 FAQ — Indigo */
+    .section-faq {
+      background: linear-gradient(180deg, transparent 0%, rgba(99,102,241,0.05) 30%, rgba(99,102,241,0.08) 60%, transparent 100%);
+    }
+    .section-tag-indigo {
+      color: hsl(240,85%,75%);
+      background: rgba(99,102,241,0.1);
+      border-color: rgba(99,102,241,0.3);
+    }
+
+    /* CTA Final — Blue strong */
+    .section-cta {
+      background: linear-gradient(180deg, transparent 0%, rgba(37,99,235,0.06) 30%, rgba(37,99,235,0.1) 60%, transparent 100%);
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ──────────────────────────────────────────────
+     NAV
+────────────────────────────────────────────── -->
+<nav class="nav-glass fixed top-0 left-0 right-0 z-50 px-6 py-4">
+  <div class="max-w-6xl mx-auto flex items-center justify-between">
+    <div class="flex items-center">
+      <img src="LOGOCONTAINERWHITE.png" alt="Container Software" class="h-8 w-auto" />
+    </div>
+    <a href="#formulario" class="btn-primary text-white font-jakarta font-semibold text-sm px-5 py-2.5 rounded-xl hidden sm:block">
+      Quero Meu Diagnóstico <i class="fas fa-arrow-right ml-1.5 text-xs"></i>
+    </a>
+  </div>
+</nav>
+
+<!-- ──────────────────────────────────────────────
+     DOBRA 1 HERO
+────────────────────────────────────────────── -->
+<section class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+  <!-- Orbs -->
+  <div class="orb w-[600px] h-[600px] bg-blue-600/20 top-[-100px] left-[-150px]"></div>
+  <div class="orb w-[400px] h-[400px] bg-blue-500/15 bottom-[50px] right-[-100px]"></div>
+  <div class="orb w-[300px] h-[300px] bg-blue-400/10 top-[30%] left-[40%]"></div>
+
+  <div class="max-w-6xl mx-auto px-6 relative z-10 w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+      <!-- LEFT: Copy -->
+      <div>
+        <!-- Tag -->
+        <div class="flex mb-6">
+          <span class="section-tag">
+            <i class="fas fa-stethoscope text-xs"></i>
+            Diagnóstico Container · Gratuito
+          </span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="font-jakarta font-800 text-[1.375rem] sm:text-[2.0625rem] leading-[1.2] tracking-tight mb-6">
+          <span class="gradient-text">Descubra em uma reunião quais processos da sua operação estão consumindo tempo e dinheiro sem necessidade</span>
+          <span class="text-white"> e receba um plano exato de quais automatizar.</span>
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="text-white/70 text-base leading-relaxed mb-8">
+          Sem contratar desenvolvedor, sem trocar de sistema e sem gastar um real antes de saber exatamente o que precisa ser feito. Você sai da primeira reunião com clareza total sobre o que está travando sua operação e o caminho mais curto para corrigir.
+        </p>
+
+        <!-- Trust signals -->
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center gap-2 text-white/65 text-sm">
+            <i class="fas fa-shield-alt text-blue-400 text-xs flex-shrink-0"></i>
+            <span>100% gratuito, sem compromisso</span>
+          </div>
+          <div class="flex items-center gap-2 text-white/65 text-sm">
+            <i class="fas fa-video text-blue-400 text-xs flex-shrink-0"></i>
+            <span>Online com duração de até 1 hora</span>
+          </div>
+          <div class="flex items-center gap-2 text-white/65 text-sm">
+            <i class="fas fa-star text-blue-400 text-xs flex-shrink-0"></i>
+            <span>Cases de sucesso de outras empresas</span>
+          </div>
+          <div class="flex items-center gap-2 text-white/65 text-sm">
+            <i class="fas fa-map text-blue-400 text-xs flex-shrink-0"></i>
+            <span>Plano prático para tomar decisões</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Form -->
+      <div class="glass-card-strong border-gradient glow-sm p-7 sm:p-8">
+        <h2 class="font-jakarta font-700 text-xl text-white mb-1">Solicite seu Diagnóstico Gratuito</h2>
+        <p class="text-white/45 text-xs mb-6">Nossa equipe entra em contato em até 24h pelo WhatsApp.</p>
+
+        <form class="space-y-3" onsubmit="handleSubmitHero(event)">
+          <!-- Nome -->
+          <div>
+            <label class="block text-white/60 text-xs font-medium mb-1.5">Nome completo *</label>
+            <input type="text" required placeholder="Seu nome completo"
+              class="w-full bg-white/5 border border-white/12 rounded-xl px-3.5 py-2.5 text-white placeholder-white/25 text-sm focus:outline-none focus:border-primary-500/60 focus:bg-white/8 transition-all"/>
+          </div>
+
+          <!-- Email -->
+          <div>
+            <label class="block text-white/60 text-xs font-medium mb-1.5">E-mail *</label>
+            <input type="email" required placeholder="seu@email.com"
+              class="w-full bg-white/5 border border-white/12 rounded-xl px-3.5 py-2.5 text-white placeholder-white/25 text-sm focus:outline-none focus:border-primary-500/60 focus:bg-white/8 transition-all"/>
+          </div>
+
+          <!-- Telefone -->
+          <div>
+            <label class="block text-white/60 text-xs font-medium mb-1.5">Telefone / WhatsApp *</label>
+            <input type="tel" required placeholder="(00) 00000-0000"
+              class="w-full bg-white/5 border border-white/12 rounded-xl px-3.5 py-2.5 text-white placeholder-white/25 text-sm focus:outline-none focus:border-primary-500/60 focus:bg-white/8 transition-all"/>
+          </div>
+
+          <!-- Nome da empresa + Segmento -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-white/60 text-xs font-medium mb-1.5">Nome da empresa *</label>
+              <input type="text" required placeholder="Sua empresa"
+                class="w-full bg-white/5 border border-white/12 rounded-xl px-3.5 py-2.5 text-white placeholder-white/25 text-sm focus:outline-none focus:border-primary-500/60 focus:bg-white/8 transition-all"/>
+            </div>
+            <div>
+              <label class="block text-white/60 text-xs font-medium mb-1.5">Segmento *</label>
+              <select required class="select-field w-full bg-white/5 border border-white/12 rounded-xl px-3.5 py-2.5 text-white/70 text-sm focus:outline-none focus:border-primary-500/60 transition-all appearance-none">
+                <option value="" style="background:#13131f;">Selecione</option>
+                <option value="varejo" style="background:#13131f;">Varejo / Comércio</option>
+                <option value="servicos" style="background:#13131f;">Serviços</option>
+                <option value="industria" style="background:#13131f;">Indústria / Manufatura</option>
+                <option value="saude" style="background:#13131f;">Saúde</option>
+                <option value="educacao" style="background:#13131f;">Educação</option>
+                <option value="tecnologia" style="background:#13131f;">Tecnologia / SaaS</option>
+                <option value="financeiro" style="background:#13131f;">Financeiro / Seguros</option>
+                <option value="construcao" style="background:#13131f;">Construção Civil</option>
+                <option value="logistica" style="background:#13131f;">Logística / Transporte</option>
+                <option value="agronegocio" style="background:#13131f;">Agronegócio</option>
+                <option value="alimentacao" style="background:#13131f;">Alimentação / Restaurantes</option>
+                <option value="outro" style="background:#13131f;">Outro</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Faturamento + Funcionários -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-white/60 text-xs font-medium mb-1.5">Faturamento mensal *</label>
+              <select required class="select-field w-full bg-white/5 border border-white/12 rounded-xl px-3.5 py-2.5 text-white/70 text-sm focus:outline-none focus:border-primary-500/60 transition-all appearance-none">
+                <option value="" style="background:#13131f;">Selecione</option>
+                <option value="ate50k" style="background:#13131f;">Até R$ 50 mil</option>
+                <option value="50k-150k" style="background:#13131f;">R$ 50k – R$ 150k</option>
+                <option value="150k-500k" style="background:#13131f;">R$ 150k – R$ 500k</option>
+                <option value="500k-1m" style="background:#13131f;">R$ 500k – R$ 1 milhão</option>
+                <option value="1m-3m" style="background:#13131f;">R$ 1M – R$ 3 milhões</option>
+                <option value="3m-10m" style="background:#13131f;">R$ 3M – R$ 10 milhões</option>
+                <option value="acima10m" style="background:#13131f;">Acima de R$ 10 milhões</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-white/60 text-xs font-medium mb-1.5">Nº de funcionários *</label>
+              <select required class="select-field w-full bg-white/5 border border-white/12 rounded-xl px-3.5 py-2.5 text-white/70 text-sm focus:outline-none focus:border-primary-500/60 transition-all appearance-none">
+                <option value="" style="background:#13131f;">Selecione</option>
+                <option value="1-9" style="background:#13131f;">1 a 9</option>
+                <option value="10-30" style="background:#13131f;">10 a 30</option>
+                <option value="31-100" style="background:#13131f;">31 a 100</option>
+                <option value="101-500" style="background:#13131f;">101 a 500</option>
+                <option value="501-1000" style="background:#13131f;">501 a 1.000</option>
+                <option value="1000+" style="background:#13131f;">Mais de 1.000</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" id="heroSubmitBtn"
+            class="btn-primary pulse-cta w-full text-white font-jakarta font-700 text-base py-3.5 rounded-xl mt-1 flex items-center justify-center gap-2">
+            <i class="fas fa-search-dollar"></i>
+            Quero Meu Diagnóstico Gratuito
+            <i class="fas fa-arrow-right text-sm"></i>
+          </button>
+
+          <p class="text-white/30 text-xs text-center">
+            <i class="fas fa-lock text-xs mr-1"></i>
+            Seus dados estão seguros. Não compartilhamos suas informações.
+          </p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider max-w-5xl mx-auto"></div>
+
+<!-- ──────────────────────────────────────────────
+     DOBRA 2 DORES
+────────────────────────────────────────────── -->
+<section class="section-dores py-24 relative overflow-hidden">
+  <div class="orb w-[500px] h-[500px] bg-blue-700/15 top-[10%] right-[-200px]"></div>
+  <div class="orb w-[300px] h-[300px] bg-blue-600/10 bottom-[10%] left-[-100px]"></div>
+
+  <div class="max-w-5xl mx-auto px-6">
+    <!-- Section header -->
+    <div class="text-center mb-16">
+      <div class="flex justify-center mb-4">
+        <span class="section-tag section-tag-red"><i class="fas fa-exclamation-circle text-xs"></i> Para quem é o diagnóstico</span>
+      </div>
+      <h2 class="font-jakarta font-700 text-3xl sm:text-4xl lg:text-5xl leading-tight mb-4">
+        <span class="text-white">Você sofre de algum desses</span><br/>
+        <span class="gradient-text">problemas abaixo:</span>
+      </h2>
+    </div>
+
+    <!-- Pain cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+      <!-- Pain 1 -->
+      <div class="pain-card glass-card border-gradient p-6 flex flex-col gap-4">
+        <div class="icon-circle-lg">
+          <i class="fas fa-chart-line text-blue-400"></i>
+        </div>
+        <h3 class="font-jakarta font-600 text-base text-white leading-snug">
+          Você vende mais a cada mês, mas o dinheiro continua sumindo antes de virar lucro
+        </h3>
+      </div>
+
+      <!-- Pain 2 -->
+      <div class="pain-card glass-card border-gradient p-6 flex flex-col gap-4">
+        <div class="icon-circle-lg">
+          <i class="fas fa-laptop-code text-yellow-400"></i>
+        </div>
+        <h3 class="font-jakarta font-600 text-base text-white leading-snug">
+          Você já trocou de software pelo menos duas vezes nos últimos 18 meses e nada resolveu de verdade
+        </h3>
+      </div>
+
+      <!-- Pain 3 -->
+      <div class="pain-card glass-card border-gradient p-6 flex flex-col gap-4">
+        <div class="icon-circle-lg">
+          <i class="fas fa-code text-blue-400"></i>
+        </div>
+        <h3 class="font-jakarta font-600 text-base text-white leading-snug">
+          Você está prestes a contratar um desenvolvedor ou montar área de TI interna sem fazer conta nenhuma
+        </h3>
+      </div>
+
+      <!-- Pain 4 -->
+      <div class="pain-card glass-card border-gradient p-6 flex flex-col gap-4">
+        <div class="icon-circle-lg">
+          <i class="fas fa-users text-blue-400"></i>
+        </div>
+        <h3 class="font-jakarta font-600 text-base text-white leading-snug">
+          Você cresceu rápido, contratou gente, abriu área e hoje ninguém sabe como a operação funciona de fato
+        </h3>
+      </div>
+
+      <!-- Pain 5 -->
+      <div class="pain-card glass-card border-gradient p-6 flex flex-col gap-4">
+        <div class="icon-circle-lg">
+          <i class="fas fa-file-invoice-dollar text-blue-400"></i>
+        </div>
+        <h3 class="font-jakarta font-600 text-base text-white leading-snug">
+          Você nunca questionou se está no regime tributário certo e pode estar perdendo dezenas de milhares por ano só por inércia
+        </h3>
+      </div>
+
+      <!-- Pain 6 -->
+      <div class="pain-card glass-card border-gradient p-6 flex flex-col gap-4">
+        <div class="icon-circle-lg">
+          <i class="fas fa-fire text-orange-400"></i>
+        </div>
+        <h3 class="font-jakarta font-600 text-base text-white leading-snug">
+          Você passa mais tempo apagando incêndios do que tomando decisões estratégicas para crescer o negócio
+        </h3>
+      </div>
+
+    </div>
+
+    <!-- CTA after pains -->
+    <div class="text-center mt-14">
+      <a href="#formulario" class="btn-primary text-white font-jakarta font-600 text-base px-8 py-4 rounded-2xl inline-flex items-center gap-2">
+        <i class="fas fa-search-dollar"></i>
+        Quero identificar onde estou perdendo dinheiro
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider max-w-5xl mx-auto"></div>
+
+<!-- ──────────────────────────────────────────────
+     DOBRA 3 AUTORIDADE + PROVA SOCIAL
+────────────────────────────────────────────── -->
+<section class="section-autoridade py-24 relative overflow-hidden">
+  <div class="orb w-[450px] h-[450px] bg-cyan-600/15 top-[20%] left-[-150px]"></div>
+  <div class="orb w-[300px] h-[300px] bg-blue-500/10 bottom-[10%] right-[-100px]"></div>
+
+  <div class="max-w-5xl mx-auto px-6">
+    <!-- Section header -->
+    <div class="text-center mb-16">
+      <h2 class="font-jakarta font-700 text-3xl sm:text-4xl leading-tight mb-4">
+        <span class="text-white">Conheça quem vai conduzir</span><br/>
+        <span class="gradient-text">o seu diagnóstico:</span>
+      </h2>
+    </div>
+
+    <!-- Founder card -->
+    <div class="glass-card-strong border-gradient glow-sm p-8 sm:p-10 mb-10">
+      <div class="flex flex-col sm:flex-row gap-7 items-start">
+        <div class="flex-shrink-0 mx-auto sm:mx-0">
+          <img src="Gemini_Generated_Image_1sbapz1sbapz1sba.png" alt="Tiago Laranjeira"
+            class="w-40 h-40 rounded-2xl object-cover object-top glow-purple" style="box-shadow: 0 0 30px rgba(37,99,235,0.35);"/>
+        </div>
+        <div>
+          <div class="flex flex-wrap gap-2 mb-3">
+            <span class="tag-badge">Fundador</span>
+            <span class="tag-badge">Consultor</span>
+            <span class="tag-badge">+15 anos de experiência</span>
+          </div>
+          <h3 class="font-jakarta font-700 text-2xl text-white mb-3">Tiago Laranjeira</h3>
+          <p class="text-white/65 leading-relaxed text-sm sm:text-base">
+            Tiago não chegou à consultoria pela teoria. Ele já foi <strong class="text-white/80">implantador de ERP,
+            fundador de produto de tecnologia, consultor financeiro e gestor de desenvolvimento</strong>.
+            Viveu todos os lados da mesa. Viu os mesmos erros se repetirem em empresas de setores completamente diferentes.
+            E construiu um método que conecta tecnologia, operação, finanças e tributação porque os problemas reais
+            aparecem exatamente na interseção dessas quatro áreas.
+          </p>
+          <div class="mt-4 p-4 bg-white/5 rounded-xl border border-white/10">
+            <p class="text-white/70 text-sm italic">
+              "A Container atua com acompanhamento contínuo: você não recebe um relatório bonito que vai para a gaveta.
+              Você recebe <strong class="text-white">40 minutos semanais</strong> de consultoria aplicada, ao longo de meses,
+              até o resultado estar consolidado."
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+<div class="section-divider max-w-5xl mx-auto"></div>
+
+<!-- ──────────────────────────────────────────────
+     DOBRA 4 ENTREGÁVEIS
+────────────────────────────────────────────── -->
+<section class="section-metodo py-24 relative overflow-hidden">
+  <div class="orb w-[500px] h-[500px] bg-blue-600/15 top-[0%] right-[-150px]"></div>
+  <div class="orb w-[350px] h-[350px] bg-teal-500/10 bottom-[10%] left-[-100px]"></div>
+
+  <div class="max-w-5xl mx-auto px-6">
+    <!-- Section header -->
+    <div class="text-center mb-14">
+      <div class="flex justify-center mb-4">
+        <span class="section-tag section-tag-emerald"><i class="fas fa-gift text-xs"></i> O que você vai receber</span>
+      </div>
+      <h2 class="font-jakarta font-700 text-3xl sm:text-4xl leading-tight mb-3">
+        <span class="text-white">O que acontece na</span>
+        <span class="gradient-text"> reunião de diagnóstico:</span>
+      </h2>
+      <p class="text-white/55 max-w-xl mx-auto text-base">
+        Em até 1 hora, você sai com clareza e um plano prático para agir.
+      </p>
+    </div>
+
+    <!-- Deliverables grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-10">
+
+      <!-- Entregável 1 -->
+      <div class="glass-card border-gradient p-7 flex flex-col gap-4">
+        <div class="flex items-center gap-4">
+          <div class="step-number text-white flex-shrink-0">1</div>
+          <div class="icon-circle-lg border-blue-500/40 bg-blue-500/10">
+            <i class="fas fa-map-marked-alt text-blue-400"></i>
+          </div>
+        </div>
+        <h3 class="font-jakarta font-700 text-lg text-white leading-snug">
+          Mapeamento dos seus gargalos operacionais
+        </h3>
+        <p class="text-white/55 text-sm leading-relaxed">
+          Identificamos onde sua operação está travando: processos sem dono, retrabalho, decisões que dependem só de você e tarefas que consomem tempo sem gerar resultado.
+        </p>
+      </div>
+
+      <!-- Entregável 2 -->
+      <div class="glass-card border-gradient p-7 flex flex-col gap-4">
+        <div class="flex items-center gap-4">
+          <div class="step-number text-white flex-shrink-0">2</div>
+          <div class="icon-circle-lg border-cyan-500/40 bg-cyan-500/10">
+            <i class="fas fa-search-dollar text-cyan-400"></i>
+          </div>
+        </div>
+        <h3 class="font-jakarta font-700 text-lg text-white leading-snug">
+          Diagnóstico de onde seu dinheiro está vazando
+        </h3>
+        <p class="text-white/55 text-sm leading-relaxed">
+          Analisamos sua estrutura financeira e tecnológica para apontar parceiros deficitários, custos desnecessários e oportunidades de economia que você ainda não enxerga.
+        </p>
+      </div>
+
+      <!-- Entregável 3 -->
+      <div class="glass-card border-gradient p-7 flex flex-col gap-4">
+        <div class="flex items-center gap-4">
+          <div class="step-number text-white flex-shrink-0">3</div>
+          <div class="icon-circle-lg border-blue-500/40 bg-blue-500/10">
+            <i class="fas fa-robot text-blue-400"></i>
+          </div>
+        </div>
+        <h3 class="font-jakarta font-700 text-lg text-white leading-snug">
+          Oportunidades reais de automação para o seu negócio
+        </h3>
+        <p class="text-white/55 text-sm leading-relaxed">
+          Mostramos quais processos podem ser automatizados com ferramentas acessíveis, sem precisar de desenvolvedor ou montar uma equipe de TI interna.
+        </p>
+      </div>
+
+      <!-- Entregável 4 -->
+      <div class="glass-card border-gradient p-7 flex flex-col gap-4">
+        <div class="flex items-center gap-4">
+          <div class="step-number text-white flex-shrink-0">4</div>
+          <div class="icon-circle-lg border-amber-500/40 bg-amber-500/10">
+            <i class="fas fa-route text-amber-400"></i>
+          </div>
+        </div>
+        <h3 class="font-jakarta font-700 text-lg text-white leading-snug">
+          Plano prático com os próximos passos a serem tomados
+        </h3>
+        <p class="text-white/55 text-sm leading-relaxed">
+          Você sai da reunião com uma lista clara de prioridades: o que fazer primeiro, quanto vai custar e qual resultado esperar. Sem achismo, sem enrolação.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Bottom CTA -->
+    <div class="glass-card-strong border-gradient glow-sm p-7 text-center">
+      <p class="font-jakarta font-600 text-xl text-white mb-5">
+        Tudo isso em uma reunião online de até 1 hora. <span class="gradient-text-purple">100% gratuito.</span>
+      </p>
+      <a href="#formulario" class="btn-primary text-white font-jakarta font-700 text-base px-8 py-3.5 rounded-xl inline-flex items-center gap-2">
+        <i class="fas fa-calendar-check"></i>
+        Quero agendar meu diagnóstico
+        <i class="fas fa-arrow-right text-sm"></i>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider max-w-5xl mx-auto"></div>
+
+<!-- ──────────────────────────────────────────────
+     DOBRA 6 FAQ
+────────────────────────────────────────────── -->
+<section class="section-faq py-24 relative overflow-hidden">
+  <div class="orb w-[400px] h-[400px] bg-blue-500/15 top-[20%] left-[-100px]"></div>
+  <div class="orb w-[280px] h-[280px] bg-blue-600/10 bottom-[10%] right-[-80px]"></div>
+
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="text-center mb-14">
+      <div class="flex justify-center mb-4">
+        <span class="section-tag section-tag-indigo"><i class="fas fa-question-circle text-xs"></i> Perguntas Frequentes</span>
+      </div>
+      <h2 class="font-jakarta font-700 text-3xl sm:text-4xl text-white leading-tight">
+        Ainda tem dúvidas?
+      </h2>
+    </div>
+
+    <div class="space-y-3">
+
+      <div class="faq-item glass-card border-gradient overflow-hidden">
+        <details>
+          <summary class="p-6 flex items-center justify-between gap-4">
+            <span class="font-jakarta font-600 text-white text-base">Quanto tempo leva para eu ver resultado real no meu negócio?</span>
+            <i class="fas fa-plus faq-icon text-primary-400 flex-shrink-0 text-sm"></i>
+          </summary>
+          <div class="px-6 pb-6">
+            <div class="section-divider mb-5"></div>
+            <p class="text-white/65 text-sm leading-relaxed">
+              Clareza sobre o problema você tem <strong class="text-white">na primeira reunião</strong>. Resultado operacional
+              aplicado acontece em <strong class="text-white">até 30 dias</strong>. Resultado financeiro palpável e mensurável
+              aparece entre <strong class="text-white">3 e 6 meses</strong>. O diagnóstico inicial já entrega valor imediato:
+              você finalmente sabe onde está perdendo dinheiro.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-item glass-card border-gradient overflow-hidden">
+        <details>
+          <summary class="p-6 flex items-center justify-between gap-4">
+            <span class="font-jakarta font-600 text-white text-base">A Container vai me obrigar a trocar de sistema ou contratar tecnologia cara?</span>
+            <i class="fas fa-plus faq-icon text-primary-400 flex-shrink-0 text-sm"></i>
+          </summary>
+          <div class="px-6 pb-6">
+            <div class="section-divider mb-5"></div>
+            <p class="text-white/65 text-sm leading-relaxed">
+              Não. A Container usa o próprio conhecimento para convencer você a <strong class="text-white">NÃO gastar</strong>
+              dinheiro onde não faz sentido. O cliente chega querendo desenvolver software do zero e, depois do diagnóstico,
+              descobre que já existe solução pronta no mercado por uma fração do custo. Tiago não depende financeiramente de
+              fechar projeto grande isso permite honestidade que custa dinheiro para o consultor, mas economiza para o cliente.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-item glass-card border-gradient overflow-hidden">
+        <details>
+          <summary class="p-6 flex items-center justify-between gap-4">
+            <span class="font-jakarta font-600 text-white text-base">Como funciona o acompanhamento depois do diagnóstico inicial?</span>
+            <i class="fas fa-plus faq-icon text-primary-400 flex-shrink-0 text-sm"></i>
+          </summary>
+          <div class="px-6 pb-6">
+            <div class="section-divider mb-5"></div>
+            <p class="text-white/65 text-sm leading-relaxed">
+              A Container não entrega relatório e desaparece. O modelo é de <strong class="text-white">acompanhamento
+              contínuo: 40 minutos semanais</strong> de consultoria aplicada ao longo de meses. Os ajustes acontecem
+              durante o processo, não no final. Se algo não estiver funcionando, o trabalho continua até funcionar.
+              É por isso que clientes ficam, em média, 2 anos no programa. Não porque são obrigados. Porque funciona.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-item glass-card border-gradient overflow-hidden">
+        <details>
+          <summary class="p-6 flex items-center justify-between gap-4">
+            <span class="font-jakarta font-600 text-white text-base">Minha empresa é pequena demais para consultoria desse nível?</span>
+            <i class="fas fa-plus faq-icon text-primary-400 flex-shrink-0 text-sm"></i>
+          </summary>
+          <div class="px-6 pb-6">
+            <div class="section-divider mb-5"></div>
+            <p class="text-white/65 text-sm leading-relaxed">
+              Se você tem entre <strong class="text-white">10 e 100 funcionários</strong>, fatura entre
+              <strong class="text-white">R$500 mil e R$10 milhões por ano</strong> e sente que está perdendo o controle
+              do próprio negócio, você está no perfil ideal. A Container já atendeu de empresas de condomínio até
+              corporações de 6.000 colaboradores. O problema não é o tamanho. É a falta de clareza sobre onde o negócio
+              está vazando recurso. E isso aparece em qualquer escala.
+            </p>
+          </div>
+        </details>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider max-w-5xl mx-auto"></div>
+
+<!-- ──────────────────────────────────────────────
+     CTA FINAL
+────────────────────────────────────────────── -->
+<section id="formulario" class="section-cta py-24 relative overflow-hidden">
+  <div class="orb w-[600px] h-[600px] bg-blue-600/22 top-[-100px] left-1/2 -translate-x-1/2"></div>
+  <div class="orb w-[300px] h-[300px] bg-blue-500/15 bottom-[5%] right-[-80px]"></div>
+
+  <div class="max-w-4xl mx-auto px-6 relative z-10 text-center">
+
+    <div class="flex justify-center mb-6">
+      <span class="section-tag"><i class="fas fa-rocket text-xs"></i> Último passo</span>
+    </div>
+
+    <h2 class="font-jakarta font-700 text-2xl sm:text-3xl lg:text-4xl leading-tight mb-5">
+      <span class="gradient-text">Você chegou até aqui porque sabe</span><br/>
+      <span class="text-white">que algo está errado no seu negócio.</span>
+    </h2>
+
+    <p class="text-white/55 text-base leading-relaxed mb-10 max-w-xl mx-auto">
+      Enquanto você não nomeia o problema, o dinheiro continua sumindo e os concorrentes saem na frente. Agende agora.
+    </p>
+
+    <!-- Form -->
+    <div class="glass-card-strong border-gradient glow-purple p-8 sm:p-10 text-left">
+      <h3 class="font-jakarta font-700 text-2xl text-white mb-2 text-center">
+        Solicite seu Diagnóstico Gratuito
+      </h3>
+      <p class="text-white/50 text-sm text-center mb-8">
+        Preencha abaixo nossa equipe entrará em contato em até 24h.
+      </p>
+
+      <form class="space-y-4" onsubmit="handleSubmit(event)">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-white/70 text-sm font-medium mb-2">Nome completo *</label>
+            <input type="text" required placeholder="Seu nome"
+              class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-white placeholder-white/30 text-sm focus:outline-none focus:border-primary-500/60 focus:bg-white/8 transition-all"/>
+          </div>
+          <div>
+            <label class="block text-white/70 text-sm font-medium mb-2">WhatsApp *</label>
+            <input type="tel" required placeholder="(00) 00000-0000"
+              class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-white placeholder-white/30 text-sm focus:outline-none focus:border-primary-500/60 focus:bg-white/8 transition-all"/>
+          </div>
+        </div>
+        <div>
+          <label class="block text-white/70 text-sm font-medium mb-2">E-mail *</label>
+          <input type="email" required placeholder="seu@email.com"
+            class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-white placeholder-white/30 text-sm focus:outline-none focus:border-primary-500/60 focus:bg-white/8 transition-all"/>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-white/70 text-sm font-medium mb-2">Nome da empresa *</label>
+            <input type="text" required placeholder="Sua empresa"
+              class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-white placeholder-white/30 text-sm focus:outline-none focus:border-primary-500/60 focus:bg-white/8 transition-all"/>
+          </div>
+          <div>
+            <label class="block text-white/70 text-sm font-medium mb-2">Nº de funcionários *</label>
+            <select required
+              class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-white/70 text-sm focus:outline-none focus:border-primary-500/60 transition-all appearance-none"
+              style="background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='rgba(255,255,255,0.4)'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E\"); background-repeat: no-repeat; background-position: right 12px center; background-size: 20px;">
+              <option value="" style="background:#1a1a2e;">Selecione</option>
+              <option value="10-30" style="background:#1a1a2e;">10 a 30 funcionários</option>
+              <option value="31-100" style="background:#1a1a2e;">31 a 100 funcionários</option>
+              <option value="101-500" style="background:#1a1a2e;">101 a 500 funcionários</option>
+              <option value="500+" style="background:#1a1a2e;">Mais de 500</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-white/70 text-sm font-medium mb-2">Qual é o maior desafio do seu negócio hoje?</label>
+          <textarea rows="3" placeholder="Ex: não sei onde estou perdendo dinheiro, quero estruturar minha operação..."
+            class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-white placeholder-white/30 text-sm focus:outline-none focus:border-primary-500/60 focus:bg-white/8 transition-all resize-none"></textarea>
+        </div>
+
+        <button type="submit" id="submitBtn"
+          class="btn-primary pulse-cta w-full text-white font-jakarta font-700 text-lg py-4 rounded-2xl mt-2 flex items-center justify-center gap-3">
+          <i class="fas fa-search-dollar"></i>
+          Quero Meu Diagnóstico Gratuito Agora
+          <i class="fas fa-arrow-right text-sm"></i>
+        </button>
+
+        <p class="text-white/35 text-xs text-center mt-3">
+          <i class="fas fa-lock text-xs mr-1"></i>
+          Seus dados estão seguros. Nós não compartilhamos suas informações.
+        </p>
+      </form>
+    </div>
+
+    <!-- Final micro-copy -->
+    <p class="text-white/40 text-sm mt-8 leading-relaxed">
+      Não espere o momento certo chegar. Cada mês sem diagnóstico é um mês onde você pode assinar um contrato errado,
+      contratar o que não precisa ou perder vantagem competitiva para concorrentes que já estruturaram a operação.
+      <strong class="text-white/60"> A janela é agora.</strong>
+    </p>
+
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────
+     FOOTER
+────────────────────────────────────────────── -->
+<footer class="border-t border-white/8 py-10 text-center">
+  <div class="max-w-4xl mx-auto px-6">
+    <div class="flex items-center justify-center mb-4">
+      <img src="LOGOCONTAINERWHITE.png" alt="Container Software" class="h-7 w-auto" />
+    </div>
+    <p class="text-white/35 text-xs">
+      © 2026 Container Consultoria. Todos os direitos reservados.
+    </p>
+  </div>
+</footer>
+
+<!-- ──────────────────────────────────────────────
+     SUCCESS MODAL
+────────────────────────────────────────────── -->
+<div id="successModal" class="fixed inset-0 z-[100] flex items-center justify-center p-6 hidden">
+  <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeModal()"></div>
+  <div class="glass-card-strong border-gradient glow-purple p-10 text-center relative z-10 max-w-md w-full">
+    <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center mx-auto mb-5 float-anim">
+      <i class="fas fa-check text-2xl text-blue-400"></i>
+    </div>
+    <h3 class="font-jakarta font-700 text-2xl text-white mb-3">Solicitação recebida!</h3>
+    <p class="text-white/65 text-sm leading-relaxed mb-6">
+      Nossa equipe entrará em contato com você em até <strong class="text-white">24 horas</strong> pelo WhatsApp
+      para agendar seu diagnóstico gratuito.
+    </p>
+    <button onclick="closeModal()" class="btn-primary text-white font-jakarta font-600 px-8 py-3 rounded-xl w-full">
+      Entendido, obrigado!
+    </button>
+  </div>
+</div>
+
+<script>
+  // FAQ accordion behaviour
+  document.querySelectorAll('.faq-item details').forEach(details => {
+    details.addEventListener('toggle', function() {
+      const icon = this.querySelector('.faq-icon');
+      if (this.open) {
+        icon.classList.remove('fa-plus');
+        icon.classList.add('fa-plus');
+        icon.style.transform = 'rotate(45deg)';
+      } else {
+        icon.style.transform = 'rotate(0deg)';
+      }
+    });
+  });
+
+  // Hero form submit
+  function handleSubmitHero(e) {
+    e.preventDefault();
+    const btn = document.getElementById('heroSubmitBtn');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+    btn.disabled = true;
+    btn.classList.remove('pulse-cta');
+    setTimeout(() => {
+      document.getElementById('successModal').classList.remove('hidden');
+      btn.innerHTML = '<i class="fas fa-check"></i> Enviado com sucesso!';
+    }, 1500);
+  }
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+    btn.disabled = true;
+    btn.classList.remove('pulse-cta');
+
+    setTimeout(() => {
+      document.getElementById('successModal').classList.remove('hidden');
+      btn.innerHTML = '<i class="fas fa-check"></i> Enviado com sucesso!';
+    }, 1500);
+  }
+
+  function closeModal() {
+    document.getElementById('successModal').classList.add('hidden');
+  }
+
+  // Smooth nav highlight on scroll
+  document.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 50) {
+      nav.style.background = 'rgba(8, 8, 18, 0.85)';
+    } else {
+      nav.style.background = 'rgba(10, 10, 20, 0.7)';
+    }
+  });
+</script>
+</body>
+</html>
